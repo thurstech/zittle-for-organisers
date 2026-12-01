@@ -11,6 +11,16 @@ How to write and dress a Zittle website and its events so they get found and boo
 - **Reviews** feed the star rating search engines can show next to the business.
 - Every storefront has a sitemap at `https://<website address>/sitemap.xml`.
 
+## Words guests search for
+
+Pages get found for the words guests type, not for how many keywords they hold. Before drafting a title, overview or website description, ask how guests describe what the business runs, then pick **one main phrase per event** from the kinds below:
+
+- **Activity + place**: _pottery class Madhapur_, _baking workshop Hyderabad_. The page title already ends with the venue and city, so the activity words are what the title has to supply.
+- **Occasion**: _date night ideas_, _things to do this weekend_, _kids activities in summer_, _team outing_, _birthday party activity_. Use one where the event really suits it, in the overview or an FAQ.
+- **Level and format**: _for beginners_, _one-day_, _weekend_, _kids (ages 8–12)_.
+
+Put the main phrase in the title, in the first line of the overview and in one FAQ answer, worded naturally. Never repeat it in sentence after sentence, list other cities or areas the business doesn't serve, or add words for things the event doesn't offer: search engines demote stuffed pages, and guests who land on the wrong thing don't book. Two events from one business shouldn't share a main phrase, or they compete with each other; tell them apart by level, age or format. Unless this assistant also has a keyword or search tool connected (Google Search Console, an SEO tool), you have no search-volume data: offer these as likely searches, not as figures. With one, prefer the searches it shows the business's pages already appear for, then phrases with real local volume.
+
 ## Event titles
 
 Say what guests do and who it's for, in a few words. Clever names can come later (`write-workshop-description`).
@@ -60,20 +70,22 @@ Write like the owner talks: short sentences, plain words, _you'll_ rather than _
 
 The website has four, set with `update-website` `colors`. Where each shows:
 
-| Colour        | Where guests see it                                                                                                    |
-| ------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| `primary`     | The header and every button (Book Now), and also the text colour of links, prices and selected dates on the white page |
-| `onPrimary`   | Text and icons on the primary colour (white when unset)                                                                |
-| `secondary`   | Template V2's hero band, stats card and reviews card, and some secondary buttons                                       |
-| `onSecondary` | Text on the secondary colour (white when unset)                                                                        |
+| Colour        | Where guests see it                                                                                               |
+| ------------- | ----------------------------------------------------------------------------------------------------------------- |
+| `primary`     | Buttons (Book Now), selected choices, the header and footer, and also the text colour of links, labels and prices |
+| `onPrimary`   | Text and icons on the primary colour (white when unset)                                                           |
+| `secondary`   | Template V2's hero band, stats card and reviews card, and some secondary buttons                                  |
+| `onSecondary` | Text on the secondary colour (white when unset)                                                                   |
+
+The website keeps text readable by itself, without changing what is saved. Where the primary colour is too light to read as text on a white page, links, labels and prices use a darker shade of it (buttons keep the colour as chosen). Where a text colour is under 3:1 against the colour behind it, the website shows black or white instead.
 
 How to choose:
 
-1. **Primary from the brand**: the main colour of the logo, the studio's signage or its Instagram. Because it is also a text colour on white, it must be a mid-to-dark shade. Pastels and bright yellows, limes and light pinks wash out as text: use a deeper shade of the same hue (terracotta rather than peach, forest green rather than mint).
+1. **Primary from the brand**: the main colour of the logo, the studio's signage or its Instagram. A mid-to-dark shade looks most consistent, as links then match the buttons (terracotta rather than peach, forest green rather than mint). A pastel or bright yellow, lime or light pink works for buttons, but say that links and prices will look noticeably darker (a lime reads as olive).
 2. **onPrimary**: white on a mid or dark primary; near-black (`#171717`) on a light one.
 3. **Secondary**: a dark, calm colour that lets white text stand out, such as a deep shade of the primary's hue, charcoal (`#1F2937`) or navy. Avoid a second loud colour competing with the buttons.
 4. **onSecondary**: white on a dark secondary.
-5. **Check the result**: `get-website` and `update-website` return `colorWarnings` for any pair under the 4.5:1 contrast that reads easily (the international accessibility standard). Don't leave one standing: offer a darker or lighter shade of the same hue, and explain it in plain words ("the gold is too pale to read as text on white, so the prices would be hard to see").
+5. **Check the result**: `get-website` and `update-website` return `colorWarnings` where a colour is hard to read as chosen (under 4.5:1, the international accessibility standard), each saying what the website shows. Explain it in plain words ("the gold is too pale to read as text, so your prices show in a darker gold"). A text colour the website keeps but says may be hard to read (3:1 to 4.5:1) is worth fixing: offer a darker or lighter shade. Where the website already shows something readable, offer a better colour, and keep the business's own if they prefer it.
 6. **Don't** use pure neon colours, or make primary and secondary the same colour, or near enough that buttons disappear into the hero band.
 
 If the business has no brand colours yet, offer two or three palettes that suit what they do (warm earth tones for pottery, deep greens for wellness, a bold jewel tone for dance), each passing the checks above, and let them pick.
@@ -94,3 +106,4 @@ The connector can't post or message for the business. Give them the storefront a
 - **WhatsApp** groups, broadcast lists and Status (`promote-workshop-on-whatsapp`; message templates in `workshop-announcement-message-templates`).
 - **Google**: the Google Business Profile with the website link, and Google Search Console with the sitemap above submitted, so new events are found sooner.
 - **Campaign links** (dashboard) to see which posts bring bookings.
+- **Google Analytics and Meta Pixel** (dashboard, **Integrations**): the business's own GA4 Measurement ID and Pixel ID. The website then sends them each visit, `view_item`, `add_to_cart`, `begin_checkout` and `purchase` (Pixel: `InitiateCheckout` and `Purchase`), so they can see which events are found and where guests stop. A Pixel is also what lets Instagram and Facebook ads find people likely to book. Suggest both early: numbers only start from the day they're connected.

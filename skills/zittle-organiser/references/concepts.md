@@ -25,7 +25,7 @@ How Zittle works, for explaining it to an organiser and choosing the right tool.
 - **Deposit** (_partial payment_): part of the price paid online to book, as a fixed amount (less than the price after discount) or a percentage (under 100%); the rest is paid at the venue. The fee applies only to the deposit.
 - **Payouts**: weekly. Every Monday, Zittle pays out the online payments received up to the previous Sunday to the business's bank account. Money paid at the venue never goes through payouts.
 - **Held money**: online payments made while the business has no Zittle plan are held, not paid out, until it pays for that time (a Monthly plan per month, or Quarterly). If a month is left unpaid, Zittle takes a Monthly plan from the held money at the month's end and pays out the rest. Paying is dashboard only.
-- **Coupons**: a code for a fixed amount or a percentage off (with an optional maximum), with an expiry, and optional limits: one event, a minimum order, a number of uses. (`running-events/coupons/`)
+- **Coupons**: a code for a fixed amount or a percentage off (with an optional maximum), with an expiry, and optional limits: one event, a minimum order, a number of uses. Checkout shows "Have a coupon code?" only while a coupon is live. Each live coupon has a link (`list-coupons`) that applies it for the guest; the business can offer the box only to guests who opened a link (`set-coupon-box`), but a typed code always works, so that suits codes shared only as links, not on posters. (`running-events/coupons/`)
 
 ## Guest cancellations
 
@@ -41,7 +41,7 @@ Only bookings paid online can be cancelled by guests. When the business cancels 
 ## Website
 
 - The website is at `name.zittle.in`, set once with the business details and never changed. A custom domain (`www.studio.com`) is set up by the Zittle team. (`getting-started/business-details/`)
-- **Title** (the main heading), **description** (up to 500 characters), **landing images** (up to 5), **logo** (also the browser and home-screen icon, so square looks best), **colours** (primary and secondary, and the text colour on each: keep it readable), and the homepage button's text. (`getting-started/website-details/`)
+- **Title** (the main heading), **description** (up to 500 characters), **landing images** (up to 5), **logo** (also the browser and home-screen icon, so square looks best), **colours** (primary and secondary, and the text colour on each: keep it readable. The website uses a darker shade of a light primary for links, labels and prices, and shows black or white in place of a text colour under 3:1 contrast), and the homepage button's text. (`getting-started/website-details/`)
 - **Categories**, each with an image: the groups events are tagged with. **Sections** group categories under headings on the homepage: categories not placed in another section show in the first one, and a category is in at most one section.
 - **About** sections (a title, a description, up to 4 images), **FAQs**, and **social links** (Instagram, Facebook, YouTube, LinkedIn, WhatsApp, Google Business).
 - **Policies**: terms and conditions, privacy, and cancellation pages, each starting as Zittle's starter text for the business to review. The cancellation page follows the cancellation rules for as long as it holds the starter text; once the business writes its own, it must keep it in step with the rules itself. (`getting-started/policies/`)

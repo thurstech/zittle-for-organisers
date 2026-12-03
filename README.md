@@ -41,11 +41,15 @@ Then run `/mcp`, choose `zittle-for-organisers` and sign in.
 
 ## ChatGPT
 
-Until Zittle for Organisers is listed in ChatGPT's directory, add it in developer mode (on a paid plan):
+Until Zittle for Organisers is listed in ChatGPT's directory, add it as a custom plugin. This works in ChatGPT on the web, on [plans that allow custom MCP servers](https://help.openai.com/en/articles/12584461-developer-mode-and-mcp-apps-in-chatgpt):
 
-1. In **Settings**, turn on **Developer mode**. OpenAI moves this setting from time to time: look under **Security and login**, or under **Apps** > **Advanced settings**.
-2. Create an app (it may be called a connector or a custom MCP server) with the address `https://zittle.in/api/business-mcp` and **OAuth** sign-in.
-3. In a chat, pick Zittle for Organisers from the **+** menu, or name it in your message.
+1. Open [Plugins](https://chatgpt.com/plugins), select **+**, then **Add custom MCP server**.
+2. Name it Zittle for Organisers. Under **Connection**, enter `https://zittle.in/api/business-mcp`, and choose **OAuth** for authentication.
+3. Tick **I understand and want to continue**, then select **Create as a plugin**.
+4. Install the plugin, and sign in to Zittle when ChatGPT asks.
+5. In a new chat, type **@** and pick Zittle for Organisers.
+
+When Zittle adds tools, open the plugin on the Plugins page and select **Refresh**.
 
 ChatGPT gets the skill once the listing is live. Until then the connector works on its own.
 

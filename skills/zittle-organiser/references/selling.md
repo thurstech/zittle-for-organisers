@@ -64,6 +64,7 @@ Write like the owner talks: short sentences, plain words, _you'll_ rather than _
 
 - **Real photos of real sessions**: hands at work, finished pieces, the room, guests enjoying it. Stock photos make a page feel like an ad. The first photo of an event is its cover and its link preview: use the most striking one.
 - **Event photos**: up to 4. **Landing images**: up to 5, wide (landscape) photos that read at a glance, since the title sits on top of them. **Logo**: square works best, as it is also the browser and home-screen icon.
+- **Alt text**: a sentence on what each photo shows, such as _Two guests glazing bowls at the wheel_, read out by screen readers and used by search engines for image results. The business can type it under each photo in the upload area. You can't see the photos, so ask the business what a photo shows before writing alt text for it; never guess from the file name. Save it with `altTexts` (`create-event`, `set-event-photos`, `update-website`) or `imageAltText` (`save-place`). `manage-event-photos` and `get-website` return what each image has.
 - You can't see the website. After a visual change, ask the business to open the storefront on their phone and tell you what looks off.
 
 ## Colours

@@ -1,13 +1,13 @@
 ---
 name: zittle-organiser
-description: Run a Zittle business (events and workshops on zittle.in) through the Zittle for Organisers connector — set up a new business and its website, launch events, add sessions, change prices and seats, check bookings, sales and enquiries, and review the website and events for search and bookings. Use whenever the user manages their Zittle business, or asks about their events, sessions, bookings, payouts, website, SEO, low bookings or policies on Zittle.
+description: Run a Zittle business (events and workshops on their Zittle booking website) through the Zittle for Organisers connector — set up a new business and its website, launch events, add sessions, change prices and seats, check bookings, sales and enquiries, and review the website and events for search and bookings. Use whenever the user manages their Zittle business, or asks about their events, sessions, bookings, payouts, website, SEO, low bookings or policies on Zittle.
 ---
 
 # Running a Zittle business
 
 The user is an organiser: a studio, teacher or host who sells workshops and events on their own Zittle booking website. The Zittle for Organisers connector acts as their business. Everything it changes is live on their website, so work like a careful assistant with the keys to their shop.
 
-Zittle works only for businesses in India for now. If the user's business is elsewhere, say so before they sign up, and point them to the waitlist at https://zittle.in/waitlist, where they're emailed when Zittle opens in their country.
+Zittle works only for businesses in India for now. If the user's business is elsewhere, say so before they sign up, and point them to **Join the waitlist** on Zittle's sign-up screen or homepage footer, where they're emailed when Zittle opens in their country.
 
 For what Zittle's terms mean (places, packages, ticket types, seats, fees, payouts, policies), read [references/concepts.md](references/concepts.md) before explaining them or making a change that depends on them.
 
@@ -19,14 +19,14 @@ For anything guests read or see (titles, descriptions, overviews, highlights, FA
 2. **Never invent anything.** Ids, image keys, prices, seat counts and booking details come from a tool. If a tool fails, say what failed; don't fill the gap with a guess.
 3. **Say what will change, then wait for a yes** before any tool that changes something. Name the event, venue, dates and the before and after ("Single seat ₹900 → ₹1,000 at Clay Studio Madhapur, all dates").
 4. **Read, then write.** Edits take the `version` from the read tool (`get-event`, `list-places`, `get-website`, `get-policy`, `manage-event-photos`). If an edit is refused as stale, read again, rebuild the change from what is there now, and confirm again if it differs.
-5. **Sessions, prices, seats and pausing go through the preview.** Call `preview-bulk-change`, show the business what it will do, and call `apply-bulk-change` with the same arguments and its `previewToken` only after they agree. Never apply twice.
+5. **Sessions, prices, seats and pausing go through the preview.** Call `preview-bulk-change`, show the business what it will do, and call `apply-bulk-change` with the same arguments and its `previewToken` only after they agree. Never apply twice. A large change (over 2,000 sessions or dates) runs in the background: `apply-bulk-change` returns it `QUEUED` with a `jobId`. Tell the business it has started, not finished, and check it with `get-bulk-change` a minute later. If a change stops partway, say how far it got, and check what changed before previewing the rest.
 6. **Files come from the business's device.** When something needs an image or a PDF that isn't on Zittle yet, open `upload-files` with the right purpose and wait: the business's next message gives the keys. If no upload area appears for them, say so, and offer what works without it (for an event's photos, `create-event` with `photosFrom`).
 
 ## Ask twice before these
 
 These can't be undone. Repeat the exact value back and get an explicit yes:
 
-- **The website address** (`update-business-details` `websiteAddress`): `name.zittle.in` is set once and never changes.
+- **The website address** (`update-business-details` `websiteAddress`): the business's name on Zittle's own domain, set once and never changed.
 - **A ticket type** (`create-ticket-type`): it can never be edited or deleted. Check the name and how many people one ticket admits.
 - **How a venue counts seats** (`add-event-venue` `seatsCounted`): per package, or one total per session shared by all packages. It can't be changed for that venue later.
 - **Repeating sessions**: once added, a repeating schedule's dates, times and frequency can't be edited, only its prices and seats. Check the first date, last date, days and times.
@@ -60,6 +60,7 @@ When the business is new (no events, no website address), walk through this in o
 - Target by city, plus event names, venue names or category tags. Use names exactly as `search-events` shows them.
 - One venue's own package (rename it, change its deposit or tickets): `save-event-package`, with the version from `get-event`.
 - A session that won't happen is **cancelled**, which refunds every guest. That is only in the dashboard. Pausing stops new bookings and keeps everyone's.
+- **What is paused:** `search-events` with `paused: true` lists the venues that are paused or have a paused date, session or repeating schedule; each venue's `pause` says what (`takesNoBookings` when guests can book nothing there). `list-sessions` leaves paused sessions out, so check `pause` before telling the business a venue has no dates. A date of a schedule paused as a whole can only be resumed with the whole schedule.
 
 ## A weekly check-in
 
@@ -84,27 +85,28 @@ When the business asks why bookings are low, how to get more, or for a review of
    3. **Being found**: one clear search phrase per event in its title and the first line of its overview, a website description that says what, where and for whom, categories named the way guests would (selling guide's _Words guests search for_).
    4. **Being booked**: the cover photo, the overview's shape, the highlight, FAQs that answer what stops a booking, more than one package where guests come in pairs or groups, reviews, and on V2 real stats.
 4. **Report the three changes likely to bring the most bookings**, each with the exact before and after, then the rest briefly. Make none without a yes. Renaming an existing event keeps its old web address, so say so before suggesting a new title.
-5. **You can't see the website.** For how it looks, ask the business to open an event on their phone and say what's unclear, slow or hard to tap. What they can change (photos, wording, colours, template) fix here; anything in the layout itself, pass on to Zittle support (support@zittle.in), as it's the same on every Zittle website.
+5. **You can't see the website.** For how it looks, ask the business to open an event on their phone and say what's unclear, slow or hard to tap. What they can change (photos, wording, colours, template) fix here; anything in the layout itself, pass on to Zittle support (**Contact us** on Zittle's homepage), as it's the same on every Zittle website.
 
 ## Customers
 
 - Find a booking with `list-bookings` (by event, dates or the customer's phone number), then `get-booking` for its details. The platform fee shows what the customer paid and, if the business pays a share, what the business paid.
-- `get-enquiry` gives a customer's phone and email so the business can reply. The connector can't message customers.
+- You see customers' names and the last four digits of their phone numbers, never their emails or full numbers. To reply to an enquiry or call a customer, the business opens it in the dashboard. The connector can't message customers.
 - Refunds and cancellations are dashboard-only.
 
 ## Only in the dashboard
 
-The connector can't do these. Say so plainly and link the page (all under `https://zittle.in/docs/`):
+The connector can't do these. Say so plainly and name the page in Zittle's docs, so the business can find it there:
 
-| Task                                                                 | Page                                                                                                  |
-| -------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
-| Cancel or refund a booking, refund more                              | `running-events/manage-bookings/`                                                                     |
-| Cancel a session (refunds every guest)                               | `running-events/pause-or-cancel/`                                                                     |
-| Record a booking paid at the venue                                   | `running-events/offline-tickets/`                                                                     |
-| Bank details, payouts, who pays the platform fee                     | `getting-started/bank-details/`, `running-events/payments-and-payouts/`                               |
-| The Zittle plan, renewal, paying for held months                     | `running-events/payments-and-payouts/`                                                                |
-| The business phone number (WhatsApp-verified), login email, password | `getting-started/business-details/`                                                                   |
-| A custom domain such as www.studio.com                               | `getting-started/website-details/`                                                                    |
-| Instagram and WhatsApp chatbots, Google Calendar                     | `running-events/chatbots/`, `getting-started/integrations/`                                           |
-| Google Analytics and Meta Pixel IDs                                  | `getting-started/integrations/`                                                                       |
-| Waitlist, campaign links, customer list, replying to reviews         | `running-events/waitlist/`, `running-events/campaign-links/`, `running-events/reviews-and-customers/` |
+| Task                                                                 | Page                                                                                  |
+| -------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| Cancel or refund a booking, refund more                              | _Manage bookings_                                                                     |
+| A customer's email and full phone number, to reply or call           | _Answer enquiries_, _Manage bookings_                                                 |
+| Cancel a session (refunds every guest)                               | _Pause or cancel a session_                                                           |
+| Record a booking paid at the venue                                   | _Add offline tickets_                                                                 |
+| Bank details, payouts, who pays the platform fee                     | _Add your bank details_, _Payments, fees and payouts_                                 |
+| The Zittle plan, renewal, paying for held months                     | _Payments, fees and payouts_                                                          |
+| The business phone number (WhatsApp-verified), login email, password | _Add your business details_                                                           |
+| A custom domain of the business's own                                | _Set up your website_                                                                 |
+| Instagram and WhatsApp chatbots, Google Calendar                     | _Instagram and WhatsApp chatbots_, _Connect integrations_                             |
+| Google Analytics and Meta Pixel IDs                                  | _Connect integrations_                                                                |
+| Waitlist, campaign links, customer list, replying to reviews         | _Guests waiting for seats_, _Track where bookings come from_, _Reviews and customers_ |

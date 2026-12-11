@@ -1,6 +1,6 @@
 {
   "name": "zittle",
-  "owner": { "name": "Zittle", "url": "https://zittle.in" },
+  "owner": { "name": "Zittle" },
   "description": "Zittle's plugins for workshop and event organisers.",
   "plugins": [
     {

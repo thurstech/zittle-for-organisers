@@ -1,6 +1,6 @@
 # Pages that sell
 
-How to write and dress a Zittle website and its events so they get found and booked. Draft from what the business tells you, show it, and save only after they agree. Every claim on a page must be true for this business: never invent reviews, numbers, awards or inclusions. The longer versions of this advice are on the Zittle blog (`https://zittle.in/blog/`), named in brackets; link the business to them.
+How to write and dress a Zittle website and its events so they get found and booked. Draft from what the business tells you, show it, and save only after they agree. Every claim on a page must be true for this business: never invent reviews, numbers, awards or inclusions. The longer versions of this advice are posts on the Zittle blog, named in brackets; point the business to them.
 
 ## What search engines and link previews read
 
@@ -9,7 +9,7 @@ How to write and dress a Zittle website and its events so they get found and boo
 - **An event's web address comes from its title** when `create-event` or `duplicate-event` makes it, and the connector can't change it. Get the title right before creating.
 - **Place pages**: each place's description and image from `save-place`.
 - **Reviews** feed the star rating search engines can show next to the business.
-- Every storefront has a sitemap at `https://<website address>/sitemap.xml`.
+- Every storefront has a sitemap: `/sitemap.xml` on its website address.
 
 ## Words guests search for
 
@@ -23,7 +23,7 @@ Put the main phrase in the title, in the first line of the overview and in one F
 
 ## Event titles
 
-Say what guests do and who it's for, in a few words. Clever names can come later (`write-workshop-description`).
+Say what guests do and who it's for, in a few words. Clever names can come later (_How to write a workshop description that sells_).
 
 - **Vague:** _Earth & Fire Experience_. **Clear:** _Wheel Throwing Workshop for Beginners_.
 - Put the level, age group or format in the title when the business runs more than one version: _Kids Pottery Camp (Ages 8–12)_, _Couples Pottery Date Night_.
@@ -31,7 +31,7 @@ Say what guests do and who it's for, in a few words. Clever names can come later
 
 ## Overview (up to 2,000 characters)
 
-The first two lines matter most: they are the search snippet and what most visitors read. Lead with what guests do and what they take home, then follow this shape (`write-workshop-description`):
+The first two lines matter most: they are the search snippet and what most visitors read. Lead with what guests do and what they take home, then follow this shape (_How to write a workshop description that sells_):
 
 > **[What you'll do], [for whom]**
 >
@@ -58,7 +58,7 @@ Write like the owner talks: short sentences, plain words, _you'll_ rather than _
 - **Website FAQs**: questions about the business as a whole (gift vouchers, private group bookings, parking, accessibility).
 - **Template**: V1 (the default) or V2, which adds a stats band and a WhatsApp chat button to the homepage. The business can switch either way at any time, and its content carries over; on V2, set `stats` too.
 - **Stats** (Template V2 only; V1 never shows them): real figures only, such as years teaching, guests taught or pieces fired. Give each default as the number alone (120, 4.8): the website adds the + after the counts and the ★ after the rating. Live counts (`showDynamicStats`) count bookings on Zittle, so leave them off for a new business until the numbers are worth showing.
-- **Social links**: Instagram, WhatsApp and the Google Business Profile at least. A profile on Google Maps is free and sends bookings (`get-workshop-on-google-maps`).
+- **Social links**: Instagram, WhatsApp and the Google Business Profile at least. A profile on Google Maps is free and sends bookings (_How to get your workshop on Google Maps_).
 
 ## Photos and look
 
@@ -92,18 +92,18 @@ If the business has no brand colours yet, offer two or three palettes that suit 
 
 ## Bookings come from a full calendar
 
-- **An event with nothing to book gets no bookings.** Keep sessions at least 8 weeks ahead. For a regular class, add a repeating schedule for the season at once (`run-a-weekly-workshop`). `check-launch-readiness` shows each event's sessions in the next 4 weeks and the 4 after.
-- **Packages**: offer the ways people come (single, couple, group of four) rather than one flat price (`how-to-price-a-workshop`).
-- **Coupons**: a first-booking or early-bird coupon with a real deadline helps a new event fill (`early-bird-pricing-workshops`). Offer it; create it only after a yes.
-- **Deposits and a clear cancellation policy** cut no-shows (`reduce-workshop-no-shows`, `workshop-deposits-partial-payments`).
-- **Reviews**: ask guests the same day, while it's fresh (`get-more-workshop-reviews`).
+- **An event with nothing to book gets no bookings.** Keep sessions at least 8 weeks ahead. For a regular class, add a repeating schedule for the season at once (_Running a weekly workshop without the admin_). `check-launch-readiness` shows each event's sessions in the next 4 weeks and the 4 after.
+- **Packages**: offer the ways people come (single, couple, group of four) rather than one flat price (_How to price a workshop_).
+- **Coupons**: a first-booking or early-bird coupon with a real deadline helps a new event fill (_Early-bird pricing for workshops: does it work?_). Offer it; create it only after a yes.
+- **Deposits and a clear cancellation policy** cut no-shows (_How to reduce no-shows at your workshops_, _Should you take a deposit for your workshop?_).
+- **Reviews**: ask guests the same day, while it's fresh (_How to get more reviews for your workshops_).
 
 ## After launch: where guests come from
 
 The connector can't post or message for the business. Give them the storefront and event links and point them to:
 
-- **Instagram** bio, posts and stories, with the link everywhere (`sell-event-tickets-on-instagram`).
-- **WhatsApp** groups, broadcast lists and Status (`promote-workshop-on-whatsapp`; message templates in `workshop-announcement-message-templates`).
+- **Instagram** bio, posts and stories, with the link everywhere (_How to sell event tickets on Instagram_).
+- **WhatsApp** groups, broadcast lists and Status (_How to promote a workshop on WhatsApp_; message templates in _WhatsApp and Instagram templates to announce your workshop_).
 - **Google**: the Google Business Profile with the website link, and Google Search Console with the sitemap above submitted, so new events are found sooner.
 - **Campaign links** (dashboard) to see which posts bring bookings.
 - **Google Analytics and Meta Pixel** (dashboard, **Integrations**): the business's own GA4 Measurement ID and Pixel ID. The website then sends them each visit, `view_item`, `add_to_cart`, `begin_checkout` and `purchase` (Pixel: `InitiateCheckout` and `Purchase`), so they can see which events are found and where guests stop. A Pixel is also what lets Instagram and Facebook ads find people likely to book. Suggest both early: numbers only start from the day they're connected.

@@ -11,7 +11,7 @@ The first time you use the connector, the assistant opens Zittle so you can sign
 
 ## Set it up
 
-The steps for Claude, Claude Code, ChatGPT and other assistants are in Zittle's docs: [Run your events from ChatGPT and Claude](https://zittle.in/docs/running-events/ai-assistant-for-organisers/).
+The steps for Claude, Claude Code, ChatGPT and other assistants are in Zittle's docs, on the page _Run your events from ChatGPT and Claude_.
 
 ## What to ask
 
@@ -27,4 +27,4 @@ For a review backed by numbers, connect Google Analytics and a Meta Pixel to you
 
 ## Data
 
-The connector sends what you ask for to your Zittle account, as the business you signed in as, and only with the access you allowed. It stores nothing itself. You can disconnect an assistant at any time from **Integrations** in your Zittle dashboard. See the [privacy policy](https://zittle.in/privacy-policy).
+The connector sends what you ask for to your Zittle account, as the business you signed in as, and only with the access you allowed. It stores nothing itself. You can disconnect an assistant at any time from **Integrations** in your Zittle dashboard. Zittle's privacy policy, linked from its website, says how your data is used.

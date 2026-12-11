@@ -56,7 +56,7 @@ Write like the owner talks: short sentences, plain words, _you'll_ rather than _
 - **Categories** and **sections**: name them as guests would (_Pottery classes_, _Kids' workshops_), since they are headings on the home page. One category per kind of event.
 - **About**: who runs it, since when, what makes a session there good, with photos of the space and the people. This is where trust comes from.
 - **Website FAQs**: questions about the business as a whole (gift vouchers, private group bookings, parking, accessibility).
-- **Template**: V1 (the default) or V2, which adds a stats band and a WhatsApp chat button to the homepage. The business can switch either way at any time, and its content carries over; on V2, set `stats` too.
+- **Template**: V1 (the default) or V2, which adds a stats band and a WhatsApp chat button to the home page. The business can switch either way at any time, and its content carries over; on V2, set `stats` too.
 - **Stats** (Template V2 only; V1 never shows them): real figures only, such as years teaching, guests taught or pieces fired. Give each default as the number alone (120, 4.8): the website adds the + after the counts and the ★ after the rating. Live counts (`showDynamicStats`) count bookings on Zittle, so leave them off for a new business until the numbers are worth showing.
 - **Social links**: Instagram, WhatsApp and the Google Business Profile at least. A profile on Google Maps is free and sends bookings (_How to get your workshop on Google Maps_).
 

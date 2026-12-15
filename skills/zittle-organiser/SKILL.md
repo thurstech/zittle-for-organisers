@@ -50,13 +50,13 @@ When the business is new (no events, no website address), walk through this in o
 ## Launch an event
 
 1. **Like an existing one?** `duplicate-event` copies its text, photos, venues, packages and prices under a new title. Otherwise `create-event`: title, an overview (what happens, up to 2,000 characters), a one-line highlight (up to 500), 1–4 categories the website already has, an age range, FAQs, and photos (upload with purpose `event_photos`, up to 4, cover first). Draft the title, overview, highlight and FAQs with the selling guide and show them before creating: the title sets the event's web address for good.
-2. **Where and what it sells** (`add-event-venue`): a place from `list-places`, the venue's contact number, how seats are counted (see above), and the packages: name, price, optional discount and deposit, and tickets per session (or seats per ticket). Link each package to a ticket type (`packageCatalogId`), or price changes across events can't find it later.
+2. **Where and what it sells** (`add-event-venue`): a place from `list-places`, the venue's contact number (the business phone, or a number verified with `add-contact-phone`: it sends a code on WhatsApp, the business reads it to you, and you call it again with `code`; Indian numbers only for now), how seats are counted (see above), and the packages: name, price, optional discount and deposit, and tickets per session (or seats per ticket). Link each package to a ticket type (`packageCatalogId`), or price changes across events can't find it later.
 3. **When** (`preview-bulk-change` with `add_sessions`, then `apply-bulk-change`): one-off dates, or a repeating schedule. For a venue counting seats per session, give `ticketsPerSession`. Suggest at least 8 weeks of dates: guests can't book what isn't on the calendar.
 4. **Check and share**: `check-launch-readiness` confirms nothing blocks bookings; `list-sessions` shows the dates with seats left; `get-event` gives the storefront link to share.
 
 ## Change the schedule or prices
 
-- Everything across events, venues or dates goes through `preview-bulk-change`: add sessions, change prices by a set amount or a percentage, change seats, pause or resume (some dates, or whole venues).
+- Everything across events, venues or dates goes through `preview-bulk-change`: add sessions, change prices by a set amount or a percentage, change seats, pause or resume (some dates, or whole venues), or give venues one contact number (say a team member now runs them, or before a number is removed).
 - Target by city, plus event names, venue names or category tags. Use names exactly as `search-events` shows them.
 - One venue's own package (rename it, change its deposit or tickets): `save-event-package`, with the version from `get-event`.
 - A session that won't happen is **cancelled**, which refunds every guest. That is only in the dashboard. Pausing stops new bookings and keeps everyone's.

@@ -6,7 +6,7 @@ How Zittle works, for explaining it to an organiser and choosing the right tool.
 
 - **Event**: what guests book, such as _Wheel Throwing Workshop_. It has a title, an overview, a one-line highlight, 1–4 photos (the first is the cover), 1–4 category tags, an age range and optional FAQs. (_Create your first event_)
 - **Place** (the dashboard's _Venues_ page): a physical location the business keeps once: name, address, city, a Google Maps link, and an optional description and image for its page on the website. Editing a place changes it for every event there. (_Run events at more venues_)
-- **Venue of an event**: an event running at one place, with its own contact number and packages. One event can run at many places, even in different cities; guests pick a city on the website. (_Add a venue_)
+- **Venue of an event**: an event running at one place, with its own contact number and packages. The contact number is the business phone number or a number verified on WhatsApp with `add-contact-phone` (up to 20, Indian numbers only for now). One event can run at many places, even in different cities; guests pick a city on the website. (_Add a venue_)
 - **Package**: a ticket guests can buy at a venue, such as _Single seat_ ₹1,800 or _Couple_ ₹3,400. Each has a price, an optional discount (0–100%), an optional deposit, and a number of tickets. Every venue has at least one. (_Add ticket packages_)
 - **Ticket type** (the dashboard's _saved packages_): a package saved once, with its name and how many people one ticket admits, and picked on every venue that sells it. Prices are set per venue. Bulk price changes find packages by their ticket type, so a package not linked to one is left out of them. A ticket type can't be edited or deleted. (_Reuse saved packages_)
 - **How seats are counted** (fixed per venue when it is added):
@@ -16,7 +16,7 @@ How Zittle works, for explaining it to an organiser and choosing the right tool.
 ## Sessions
 
 - A **session** (the dashboard's _slot_) is a date and time guests book. One-off sessions, or a **repeating schedule** (daily, weekly or monthly, for up to 12 months). Once a repeating schedule is added, its dates and times can't be edited, only its prices and seats. (_Add dates and times_)
-- Bulk changes add sessions, change prices or seats, or pause and resume, across many events, venues and dates at once; one change creates or edits at most 20,000 sessions or dates, and one over 2,000 runs in the background for a minute or two. (_Change dates and prices in bulk_)
+- Bulk changes add sessions, change prices or seats, pause and resume, or set the venues' contact number, across many events, venues and dates at once; one change creates or edits at most 20,000 sessions or dates, and one over 2,000 runs in the background for a minute or two. (_Change dates and prices in bulk_)
 - **Pause** stops new bookings (some dates, or a venue as a whole); guests who booked keep their places, and it can be resumed. A repeating schedule paused as a whole pauses every one of its dates. The Products page's **Sessions** view says why each session is paused (**Venue paused**, **Series paused**, **Date paused**, **Session paused**); its **Events** view labels venues (**Paused**, **Series paused**, **3 dates paused**) and **Paused only** lists just those. **Cancel** calls a session off and refunds every guest: dashboard only. (_Pause or cancel a session_)
 
 ## Money

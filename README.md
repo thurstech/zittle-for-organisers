@@ -11,7 +11,22 @@ The first time you use the connector, the assistant opens Zittle so you can sign
 
 ## Set it up
 
-The steps for Claude, Claude Code, ChatGPT and other assistants are in Zittle's docs, on the page _Run your events from ChatGPT and Claude_.
+In Claude Code, install the plugin, which brings both the connector and the skill:
+
+```text
+/plugin install zittle-for-organisers --marketplace thurstech/zittle-for-organisers
+```
+
+On Claude Code before 2.1.275, add the marketplace first:
+
+```text
+/plugin marketplace add thurstech/zittle-for-organisers
+/plugin install zittle-for-organisers@zittle
+```
+
+Then run `/mcp`, choose `zittle-for-organisers` and log in.
+
+The steps for Claude, ChatGPT and other assistants are in Zittle's docs, on the page _Run your events from ChatGPT and Claude_.
 
 ## What to ask
 

@@ -51,6 +51,7 @@ When the business is new (no events, no website address), walk through this in o
 
 1. **Like an existing one?** `duplicate-event` copies its text, photos, venues, packages and prices under a new title. Otherwise `create-event`: title, an overview (what happens, up to 2,000 characters), a one-line highlight (up to 500), 1–4 categories the website already has, an age range, FAQs, and photos (upload with purpose `event_photos`, up to 4, cover first). Draft the title, overview, highlight and FAQs with the selling guide and show them before creating: the title sets the event's web address for good.
 2. **Where and what it sells** (`add-event-venue`): a place from `list-places`, the venue's contact number (the business phone, or a number verified with `add-contact-phone`: it sends a code on WhatsApp, the business reads it to you, and you call it again with `code`; Indian numbers only for now), how seats are counted (see above), and the packages: name, price, optional discount and deposit, and tickets per session (or seats per ticket). Link each package to a ticket type (`packageCatalogId`), or price changes across events can't find it later.
+   **Many places at once** (`preview-add-event-to-places`, then `add-event-to-places` with its `previewToken`): a venue at each place picked, copied from a place where the event already runs (`copyFromPlaceId`: its packages, prices, contact number and seat counting), or from a contact number and packages given once. Show the business the list and what is skipped, and add only after a yes. Then add sessions one city at a time.
 3. **When** (`preview-bulk-change` with `add_sessions`, then `apply-bulk-change`): one-off dates, or a repeating schedule. For a venue counting seats per session, give `ticketsPerSession`. Suggest at least 8 weeks of dates: guests can't book what isn't on the calendar.
 4. **Check and share**: `check-launch-readiness` confirms nothing blocks bookings; `list-sessions` shows the dates with seats left; `get-event` gives the storefront link to share.
 
@@ -89,7 +90,7 @@ When the business asks why bookings are low, how to get more, or for a review of
 
 ## Customers
 
-- Find a booking with `list-bookings` (by event, dates or the customer's phone number), then `get-booking` for its details. The platform fee shows what the customer paid and, if the business pays a share, what the business paid.
+- Find a booking with `list-bookings` (by event, dates, or the customer's phone number or email), then `get-booking` for its details. The platform fee shows what the customer paid and, if the business pays a share, what the business paid.
 - You see customers' names and the last four digits of their phone numbers, never their emails or full numbers. To reply to an enquiry or call a customer, the business opens it in the dashboard. The connector can't message customers.
 - Refunds and cancellations are dashboard-only.
 

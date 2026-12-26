@@ -1,6 +1,6 @@
 # Zittle for Organisers
 
-Run your Zittle events and workshops from a conversation with your AI assistant. Zittle is a booking platform for workshops and events in India, with a booking website for each business.
+Run your Zittle events and workshops, in person or online, from a conversation with your AI assistant. Zittle is a booking platform for workshops and events in India, with a booking website for each business.
 
 It comes in two parts:
 
@@ -17,6 +17,7 @@ The steps for Claude, Claude Code, ChatGPT and other assistants are in Zittle's 
 
 - "Set up my pottery studio on Zittle."
 - "Create a weekend wheel-throwing workshop at my Madhapur studio, ₹1,800 a seat."
+- "Set up an online glazing talk on Google Meet for next Saturday."
 - "Add Saturday sessions at 11am for the next month."
 - "How did bookings go this week?"
 - "Review my website and events. Why aren't I getting more bookings?"

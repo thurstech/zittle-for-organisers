@@ -1,11 +1,11 @@
 ---
 name: zittle-organiser
-description: Run a Zittle business (events and workshops on their Zittle booking website) through the Zittle for Organisers connector — set up a new business and its website, launch events, add sessions, change prices and seats, check bookings, sales and enquiries, and review the website and events for search and bookings. Use whenever the user manages their Zittle business, or asks about their events, sessions, bookings, payouts, website, SEO, low bookings or policies on Zittle.
+description: Run a Zittle business (events and workshops, in person or online, on their Zittle booking website) through the Zittle for Organisers connector — set up a new business and its website, launch events, add sessions, change prices and seats, check bookings, sales and enquiries, and review the website and events for search and bookings. Use whenever the user manages their Zittle business, or asks about their events, sessions, bookings, payouts, website, SEO, low bookings or policies on Zittle.
 ---
 
 # Running a Zittle business
 
-The user is an organiser: a studio, teacher or host who sells workshops and events on their own Zittle booking website. The Zittle for Organisers connector acts as their business. Everything it changes is live on their website, so work like a careful assistant with the keys to their shop.
+The user is an organiser: a studio, teacher or host who sells workshops and events, in person or online, on their own Zittle booking website. The Zittle for Organisers connector acts as their business. Everything it changes is live on their website, so work like a careful assistant with the keys to their shop.
 
 Zittle works only for businesses in India for now. If the user's business is elsewhere, say so before they sign up, and point them to **Join the waitlist** on Zittle's sign-up screen or home page footer, where they're emailed when Zittle opens in their country.
 
@@ -41,7 +41,7 @@ When the business is new (no events, no website address), walk through this in o
 2. **Website** (`get-website`, then `update-website`): a title and a short description (up to 500 characters), at least one category with an image (events are tagged with categories; upload with purpose `category_images`) and a heading for them (`categoriesTitle`), at least one landing page section (`sections`; a title is enough), a logo (`logo`), a primary colour and the other brand colours (choose them with the selling guide's _Colours_ section, and go through any `colorWarnings` as it says), and at least one landing image (`landing_images`). **Template**: a website is on Template V1 unless the business picked V2 (`get-website` `business.template`). V2 adds a stats band and a WhatsApp chat button to the home page. The business can switch either way itself, here (`update-business-details` `template`) or in the dashboard, and its content carries over. Offer the stats band (`stats`: three figures such as workshops hosted, guest rating and happy guests, each with a title and a figure) only when the business is on V2 or wants to switch: switching to V2 means setting `stats` with `update-website`, and `missingForTemplate` lists them until then (the home page just leaves the band out meanwhile). Offer to write the wording from what the business tells you about itself, following the selling guide, and ask for their Instagram, WhatsApp and Google Business Profile links. Offer an About section and website FAQs too. The storefront shows an error page until all of these are set, so this step isn't finished, and the website isn't ready to share, until `get-website` returns an empty `missingForStorefront`.
 3. **Policies** (`get-policy` for `terms`, `privacy`, `cancellation`): pages not saved yet come back as Zittle's starter text. Show the business the gist, adjust anything that doesn't fit, and save each with `update-policy`.
 4. **Cancellation rules** (`update-cancellation-rules`): whether guests can cancel their own bookings, how many hours before, and the charge. Explain the options from the concepts reference.
-5. **Places** (`save-place`): each studio or venue, with its address, city and a Google Maps link. The city must be on Zittle's list. If `save-place` says it isn't, check whether it's listed under another name; if not, confirm the spelling (and state) with the business and send `request-city`. Zittle emails them when it's added. Carry on with the other steps and the event itself, and add this place once the city is there.
+5. **Places** (`save-place`): each studio or venue, with its address, city and a Google Maps link. For events on a video call, one place in the city `Online`, with no address or map link: see _Online events_. The city must be on Zittle's list. If `save-place` says it isn't, check whether it's listed under another name; if not, confirm the spelling (and state) with the business and send `request-city`. Zittle emails them when it's added. Carry on with the other steps and the event itself, and add this place once the city is there.
 6. **Ticket types** (`create-ticket-type`): the kinds of ticket sold everywhere, such as Single seat or Couple (see above).
 7. **The first event**: follow _Launch an event_ below.
 8. **In the dashboard** (the connector can't): verify the business phone number on WhatsApp, add bank details so payouts can be made, and choose a plan before the current one ends. Link the pages listed under _Only in the dashboard_.
@@ -50,10 +50,22 @@ When the business is new (no events, no website address), walk through this in o
 ## Launch an event
 
 1. **Like an existing one?** `duplicate-event` copies its text, photos, venues, packages and prices under a new title. Otherwise `create-event`: title, an overview (what happens, up to 2,000 characters), a one-line highlight (up to 500), 1–4 categories the website already has, an age range, FAQs, and photos (upload with purpose `event_photos`, up to 4, cover first). Draft the title, overview, highlight and FAQs with the selling guide and show them before creating: the title sets the event's web address for good.
-2. **Where and what it sells** (`add-event-venue`): a place from `list-places`, the venue's contact number (the business phone, or a number verified with `add-contact-phone`: it sends a code on WhatsApp, the business reads it to you, and you call it again with `code`; Indian numbers only for now), how seats are counted (see above), and the packages: name, price, optional discount and deposit, and tickets per session (or seats per ticket). Link each package to a ticket type (`packageCatalogId`), or price changes across events can't find it later.
+2. **Where and what it sells** (`add-event-venue`): a place from `list-places`, the venue's contact number (the business phone, or a number verified with `add-contact-phone`: it sends a code on WhatsApp, the business reads it to you, and you call it again with `code`; Indian numbers only for now), how seats are counted (see above), and the packages: name, price, optional discount and deposit, and tickets per session (or seats per ticket). Link each package to a ticket type (`packageCatalogId`), or price changes across events can't find it later. At an online place, also give the event's `meetingLink`: see _Online events_.
    **Many places at once** (`preview-add-event-to-places`, then `add-event-to-places` with its `previewToken`): a venue at each place picked, copied from a place where the event already runs (`copyFromPlaceId`: its packages, prices, contact number and seat counting), or from a contact number and packages given once. Show the business the list and what is skipped, and add only after a yes. Then add sessions one city at a time.
 3. **When** (`preview-bulk-change` with `add_sessions`, then `apply-bulk-change`): one-off dates, or a repeating schedule. For a venue counting seats per session, give `ticketsPerSession`. Suggest at least 8 weeks of dates: guests can't book what isn't on the calendar.
 4. **Check and share**: `check-launch-readiness` confirms nothing blocks bookings; `list-sessions` shows the dates with seats left; `get-event` gives the storefront link to share.
+
+## Online events
+
+An event on Zoom, Google Meet or another video call runs at a place in the city `Online`. Guests pick **Online events** on the website, and see "Online" where an address would be.
+
+- **One online place does for all of them** (`save-place` with city `Online`, a name, and no `address` or `mapLink`), because each event there has its own link. Check `list-places` first. Suggest the name _Online_, or _Live on Zoom_ if guests should know the app before they book. Guests can see the name, so it never holds a link, meeting ID or passcode.
+- **The meeting link is private.** It goes only in `meetingLink`, on `add-event-venue` or later on `update-event-venue`. Never put it, a meeting ID or a passcode in a title, overview, highlight, FAQ or map link: those are public. If you find one there, offer to move it, and suggest a new link, since the old one has been seen.
+- **Guests join from My bookings** on the website, once their booking is confirmed. Zittle's messages never carry the link. Without a link guests can still book but can't join, so ask for it before sharing the event. `get-event` shows it, or null when it isn't set.
+- **Changing the link** (`update-event-venue`) shows the new one in My bookings straight away, but Zittle doesn't message guests about it. Say so, as the business may want to tell them itself.
+- **Full payment only**: no deposit on an online event's packages. Times are shown in India time.
+- **The connector doesn't create meetings.** The business makes the meeting in its own Zoom or Google account and gives you the link.
+- An event can run both in person and online: add a venue at each place.
 
 ## Change the schedule or prices
 
@@ -67,7 +79,7 @@ When the business is new (no events, no website address), walk through this in o
 
 When the business asks how things are going, gather and summarise in a few lines:
 
-- `get-sales-summary`: sales, settled and pending, and the payout balance (explain any `held` amount: see the concepts reference).
+- `get-sales-summary`: sales, settled and pending, and the payout balance.
 - `list-sessions` for the coming week: sessions with few seats left, and sessions with none booked.
 - `list-bookings` for the coming week, and `list-enquiries` and `list-reviews` for anything new.
 - `check-launch-readiness`: anything blocking, and events with few or no sessions in the next 4 weeks or the 4 after.
@@ -105,7 +117,7 @@ The connector can't do these. Say so plainly and name the page in Zittle's docs,
 | Cancel a session (refunds every guest)                               | _Pause or cancel a session_                                                           |
 | Record a booking paid at the venue                                   | _Add offline tickets_                                                                 |
 | Bank details, payouts, who pays the platform fee                     | _Add your bank details_, _Payments, fees and payouts_                                 |
-| The Zittle plan, renewal, paying for held months                     | _Payments, fees and payouts_                                                          |
+| The Zittle plan, renewal                                             | _Your Zittle plan_, _Payments, fees and payouts_                                      |
 | The business phone number (WhatsApp-verified), login email, password | _Add your business details_                                                           |
 | A custom domain of the business's own                                | _Set up your website_                                                                 |
 | Instagram and WhatsApp chatbots, Google Calendar                     | _Instagram and WhatsApp chatbots_, _Connect integrations_                             |

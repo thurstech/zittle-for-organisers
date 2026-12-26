@@ -6,7 +6,7 @@
     {
       "name": "zittle-for-organisers",
       "source": "./",
-      "description": "Run your Zittle events and workshops from Claude: set up your business and booking website, create events, add sessions, change prices and seats, and check bookings, sales and enquiries."
+      "description": "Run your Zittle events and workshops, in person or online, from Claude: set up your business and booking website, create events, add sessions, change prices and seats, and check bookings, sales and enquiries."
     }
   ]
 }
